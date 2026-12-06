@@ -23,8 +23,9 @@ class FiskerSettings(BrandSettings):
     self.acc_auto_speed_toggle = toggle_item_sp(
       tr("ACC Auto-Speed"),
       tr("Allow ACC to automatically adopt the posted speed limit as its target speed " +
-         "(fed from TSR). When off, ACC holds the driver's last set speed until the " +
-         "driver changes it with the wheel buttons."),
+         "(fed from TSR). Held off while the set speed or the car is at or above 100 km/h, so " +
+         "a sign never changes a highway set speed. When off, ACC holds the driver's last set " +
+         "speed until the driver changes it with the wheel buttons."),
       param="FiskerACCAutoSpeed",
     )
 
