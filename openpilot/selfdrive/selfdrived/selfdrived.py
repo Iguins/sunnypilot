@@ -402,13 +402,6 @@ class SelfdriveD:
     if self.sm['carStateSP'].steeringYielded:
       self.events_sp.add(custom.OnroadEventSP.EventName.steeringYielded)
 
-    # The car port is slowing the car's own ACC for a stop the model predicts, and wants the driver to finish it
-    stop_assist = self.sm['carStateSP'].stopAssist
-    if stop_assist == custom.CarStateSP.StopAssistState.slowing:
-      self.events_sp.add(custom.OnroadEventSP.EventName.stopAssistSlowing)
-    elif stop_assist == custom.CarStateSP.StopAssistState.brakeToStop:
-      self.events_sp.add(custom.OnroadEventSP.EventName.stopAssistBrake)
-
     # card still keeps the panda in pass-through, the car as stock, until the car port is ready (Fisker: its ADAS has started)
     if self.sm['carStateSP'].takeoverHeld:
       self.last_takeover_held_frame = self.sm.frame
