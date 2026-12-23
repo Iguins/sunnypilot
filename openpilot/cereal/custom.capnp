@@ -366,6 +366,7 @@ struct OnroadEventSP @0xda96579883444c35 {
     stopAssistSlowingDEPRECATED @29;
     autospeedBrakeToStopDEPRECATED @30;
     takeoverHeld @31;
+    accDroppedOut @32;  # the car's own ACC switched itself off (Fisker): the driver has to take over the speed
   }
 }
 
@@ -470,6 +471,7 @@ struct CarStateSP @0xb86e6369214c01c8 {
   autospeed @3 :AutospeedState;
   takeoverHeld @4 :Bool;  # card still keeps the panda in pass-through (the car as stock) until the car port is ready
   autospeedEnabled @5 :Bool;  # Fisker: Autospeed switched on (FiskerAutospeed, at the start of the drive)
+  accDroppedOut @6 :Bool;  # Fisker: the car's own ACC just switched itself off from engaged, not the driver
 
   # Fisker Autospeed: openpilot's longitudinal plan swapped into the car's own ACC request
   enum AutospeedState {
